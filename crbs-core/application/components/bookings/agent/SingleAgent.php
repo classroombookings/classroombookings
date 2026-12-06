@@ -272,6 +272,9 @@ class SingleAgent extends BaseAgent
 		$action = $this->CI->input->post('action');
 		if ( ! $action) return;
 
+		// Enforce the permission and constraint result from load()
+		if ($this->permit_booking === false) return FALSE;
+
 		switch ($action) {
 
 			// Single booking: validate / create.
